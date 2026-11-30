@@ -1,0 +1,43 @@
+---
+title: Matara
+description: Hand work to AI agents and keep track of it.
+template: splash
+hero:
+  tagline: Describe a job as a Work Order. Matara runs it on a Floor, where agent sessions at Stations do the work and report what they did.
+  actions:
+    - text: Quickstart
+      link: /getting-started/quickstart/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/arig-si
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Matara is for individuals and small teams who want agent work to be consistent, budgeted and reviewable.
+
+Status: early preview. Expect breaking changes.
+
+## Install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/arig-si/matara-cli/main/install.sh | sh
+```
+
+Then follow the [Quickstart](/getting-started/quickstart/).
+
+<CardGrid>
+  <Card title="Consistent" icon="document">
+    A Floor defines Stations with instructions, so every Work Order is run the same way.
+  </Card>
+  <Card title="Budgeted" icon="star">
+    Each Work Order has a budget, and you can follow what is spent.
+  </Card>
+  <Card title="Reviewable" icon="approve-check">
+    Work comes back as a delivery that you accept, or send back with your reasons.
+  </Card>
+</CardGrid>
+
+Version 0.1.0. Built by Engineering Freedom Ltd. Apache-2.0.
