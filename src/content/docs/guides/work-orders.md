@@ -34,6 +34,8 @@ matara wo list [--floor FLOOR] [--all]
 
 `show` displays state, spend, the Floor's commitment, the item tree, **Needs you**, **Trouble** and **Recent**. `--watch` refreshes every two seconds until the Work Order ends or needs the customer.
 
+When a harness asks permission to run a tool, the request shows under **Needs you** and in `resume`. Answer it with `matara wo answer-approval <approval request id> <action>`. See [Approving tool calls](/guides/approvals/).
+
 `list` shows the latest 20 Work Orders, newest first. `--all` follows every page. Both default to text; use `-o json` for structured output.
 
 ## Retry or add budget

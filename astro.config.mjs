@@ -11,7 +11,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Getting started', items: ['getting-started/install', 'getting-started/quickstart'] },
         { label: 'Concepts', items: ['concepts'] },
-        { label: 'Guides', items: ['guides/model-access', 'guides/work-orders'] },
+        { label: 'Guides', items: ['guides/model-access', 'guides/work-orders', 'guides/approvals'] },
         { label: 'Integrate', items: ['integrate/rest-api', 'integrate/command-line'] },
         { label: 'Develop', items: ['develop'] },
       ],

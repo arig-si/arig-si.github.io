@@ -17,6 +17,8 @@ description: The terms Matara uses.
 
 **Repository.** A Git repository associated with a Work Order. Stations use it to share code, and the submitter can clone it.
 
+**ApprovalRequest.** A harness's request to run a tool, held until a person allows or rejects it. See [Approving tool calls](/guides/approvals/).
+
 ## How they fit together
 
 You load a Floor, then submit a Work Order on it with a brief and a budget. The Work Order's root Work Item goes to the Floor's root Station, which can delegate parts of it to other Stations. Along the way Stations may ask Questions. When the work is done, the delivery comes back to you to accept or send back with your reasons.
