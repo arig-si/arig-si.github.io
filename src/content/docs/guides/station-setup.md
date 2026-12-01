@@ -31,6 +31,7 @@ Setup scripts work with Claude Code and Codex Stations. A Station with a `remote
 | `MATARA_URL` | Matara's address, as the container reaches it. |
 | `MATARA_TOKEN` | The Work Item's token, for calls to Matara and Extensions. |
 | `MATARA_FLOOR_NAME`, `MATARA_FLOOR_ID` | The Floor. |
+| `MATARA_REVISION` | The Floor Revision number the Work Order runs on. |
 | `MATARA_REVISION_ID` | The Floor Revision the Work Order runs on. |
 | `MATARA_STATION_NAME`, `MATARA_STATION_ID` | The Station. |
 | `MATARA_WORK_ORDER_ID`, `MATARA_WORK_ITEM_ID` | The Work Order and Work Item. |
