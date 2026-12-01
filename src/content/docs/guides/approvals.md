@@ -31,7 +31,7 @@ profiles:
 
 For `claude-code`, `mode` can be `default`, `acceptEdits`, `plan` or `auto`. With `default`, Claude Code runs reads without asking and asks before each file edit, shell command and MCP tool call, unless a `permissions.allow` rule in `settings_json` covers it. That is a lot of requests: in a small job every shell command asked, including the Station's own git commands. `auto` lets Claude Code's classifier decide and asks less; in ordinary work it asked nothing. To be asked about particular tools only, use `auto` or an allow rule for the routine work, plus an `ask` rule for those tools under `permissions` in `settings_json`, for example `"ask": ["mcp__business__record"]`.
 
-For `codex`, set `mode` to `permission-profile:container` for native on-request approvals. In the container this profile does not ask about shell commands; requests come from the approval mode you set on your MCP servers. For your own MCP servers, `default_tools_approval_mode` and a per-tool `approval_mode` take `auto`, `writes`, `prompt` or `approve`. `prompt` asks for every call.
+For `codex`, set `mode` to `permission-profile:container` for native on-request approvals. In the container this profile does not ask about shell commands; requests come from the approval mode you set on your MCP servers. For MCP servers declared on the Station, set `default_tools_approval_mode` and a per-tool `approval_mode` under `harness_settings.mcp_approvals`, keyed by the server's name; see [MCP servers](/guides/mcp-servers/#approvals-for-server-tools). They take `auto`, `writes`, `prompt` or `approve`. `prompt` asks for every call.
 
 With `remote-acp`, settings are empty (`{}`). The remote agent decides what it asks about.
 
