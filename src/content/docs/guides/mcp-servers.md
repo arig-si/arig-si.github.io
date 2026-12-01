@@ -68,9 +68,21 @@ matara floor secret status CRM -o text
 | `matara floor secret status FLOOR` | Show each secret the Default Revision needs as `set` or `missing`. `--revision ID` checks another Revision. |
 | `matara floor secret delete FLOOR NAME` | Delete a secret. |
 
-A secret is 1 to 8192 bytes. Matara encrypts it with the installation's `SECRET_KEY_BASE`. A Floor export carries only the reference, never the value.
+A secret is 1 to 8192 bytes. A Floor export carries only the reference, never the value.
 
 While a secret the Floor needs is missing, Matara refuses new Work Orders on that Floor and names the Station and the secret.
+
+### The encryption key
+
+Matara encrypts Floor secrets with `MATARA_SECRETS_KEY`, at least 32 characters. The key is separate from `SECRET_KEY_BASE`, so you can rotate that one and stored secrets stay readable. `matara docker up` creates the key on its first run and keeps it. When you run Matara yourself, Matara refuses to start without the key, or with one that is too short.
+
+If the key doesn't match the stored secrets, Matara still starts, but it can't read them. A call that needs one of them fails before anything is sent to your server. Restore the right key, or set the secrets again.
+
+To rotate the key on your own installation:
+
+1. Set `MATARA_SECRETS_KEY_PREVIOUS` to the old key and `MATARA_SECRETS_KEY` to a new one, then restart. Matara reads with either key and writes with the new one.
+2. Run `bin/matara eval "Matara.Release.reencrypt_secrets()"`. It re-encrypts every stored secret in one transaction. If any secret can't be read with either key, it changes nothing and reports how many.
+3. Remove `MATARA_SECRETS_KEY_PREVIOUS` and restart.
 
 ## Use it in a Work Order
 
