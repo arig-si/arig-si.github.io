@@ -70,16 +70,14 @@ matara floor extension status FLOOR
 
 ## Add `gh` to the Station image
 
-The Station image needs `gh`, `git`, `curl` and `jq` on PATH, and the helper that `setup` runs, copied from the Extension image. Any Linux image with those works. The helper is a short shell script you can read. For example, on top of a Debian-based runner image:
+The Station image needs `gh`, `git`, `curl` and `jq` on PATH, and the helper that `setup` runs, copied from the Extension image. Any compatible Linux image with those works. See [Station images](/guides/station-images/). The helper is a short shell script you can read. For example, on top of Debian:
 
 ```dockerfile
-FROM YOUR-RUNNER-IMAGE
-USER root
+FROM debian:stable-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends gh git curl jq ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/arig-si/matara-ext-github:latest /usr/local/bin/github-station-login /usr/local/bin/github-station-login
-USER 1000:1000
 ```
 
 The README has a complete worked Floor and a smoke test you can run on a disposable repository.
