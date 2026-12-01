@@ -13,7 +13,7 @@ The image supplies the tools and userland your Station's work needs. It does not
 
 Matara puts the Runner in the container for you. matara-docker copies the Runner and the harness adapters from the installed release into a volume. It mounts that volume read-only at `/opt/matara` in each Station container, then starts the Runner itself. Updating Matara gives the next container the new Runner. You do not rebuild your image.
 
-Start from a compatible base and install what the Station needs. For example, this image has the tools in Debian plus Git:
+Start from a compatible base and install what the Station needs. For example, this image is Debian stable slim plus Git and CA certificates:
 
 ```dockerfile
 FROM debian:stable-slim
@@ -49,10 +49,12 @@ The Runner starts as numeric user and group `1000:1000`, even when the image has
 
 ### When an image does not fit
 
-Before it starts a Station, Matara checks the image. If the image cannot run the Runner, Matara holds the Work Item and gives a plain reason. `matara wo show` prints the reason and the command to try again:
+Before it starts a Station, Matara checks the image. If the image cannot run the Runner, Matara holds the Work Item with the reason. `matara wo show` reports it like this:
 
-```sh
-matara wo retry <item id>
+```text
+held, nobody runs it: its Station image is incompatible (The Station image needs a Debian-compatible glibc loader, libstdc++ and libgcc.)
 ```
+
+It then prints a `matara wo retry` command with the held Work Item's id already filled in. Copy that line. The command takes the Work Item's id, not the Work Order's.
 
 Fix the image, then retry. A retry checks the image again.
