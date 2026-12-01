@@ -105,7 +105,11 @@ The older Codex `harness_settings.mcp_servers` setting is removed; a profile tha
 
 Matara waits up to 20 seconds to connect to your server. After that it sets no deadline and never retries a call. The harnesses have their own limits:
 
-- Codex allows 300 seconds per tool call.
-- Claude Code waits up to 60 seconds for a silent server's first byte and 300 seconds between bytes. Raise these with `MCP_TOOL_TIMEOUT` and `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`, in milliseconds, under `harness_settings.settings_json.env`.
+- Codex allows 300 seconds per tool call. A Matara Codex profile cannot change this yet, and progress messages from the server do not extend it.
+- Claude Code gives up after 60 seconds if the server has sent nothing at all, and after 300 seconds of silence once it has. Progress messages from the server reset the 300 seconds. Raise the first with `MCP_TOOL_TIMEOUT` and the second with `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`, both in milliseconds as text, under `harness_settings.settings_json.env`.
+
+## When the server fails
 
 If a call fails, the harness is told whether the request reached your server.
+
+If your server cannot be reached when the Station starts, the harness does not list its tools at all, and the Station works without them. Failed calls are not recorded in the Work Order's history; look in the Station's transcript.
