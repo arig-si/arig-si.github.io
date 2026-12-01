@@ -11,13 +11,19 @@ Extensions work with Claude Code and Codex Stations. A Station with a `remote-ac
 
 ## Register the Extension
 
-As an Owner, register the service with an identifier in reverse-domain form and its address:
+As an Owner, register the service with its identifier, a lowercase reverse-domain name, and its address, an absolute `http` or `https` URL with no credentials, query or fragment:
 
 ```sh
 matara extension register com.example.tickets https://tickets.example/api/
 ```
 
-Registering prints a key once. Store it in the service's own configuration: the service uses it to check that a call came from Matara. Registering the same identifier again replaces the key.
+Registering prints the key once, as the last tab-separated column of the output, or the `key` field with `-o json`. `list` never shows it. To keep it off your screen, send the output to a private file:
+
+```sh
+matara extension register com.example.tickets https://tickets.example/api/ -o json > registration.json
+```
+
+Store the key in the service's own configuration: the service uses it to check that a call came from Matara. Registering the same identifier again replaces the key.
 
 | Command | Use |
 |---|---|
@@ -51,7 +57,7 @@ A Station reaches only the Extensions it names. To check that every Extension a 
 matara floor extension status FLOOR
 ```
 
-Matara refuses new Work Orders on a Floor that names an unregistered Extension, and says which Station and identifier.
+Matara refuses new Work Orders on a Floor that names an unregistered Extension, with `409` and a message such as "Station clerk requires Extension com.example.tickets, which is not registered."
 
 ## Call it from a Station
 
@@ -62,7 +68,7 @@ curl -fsS -H "Authorization: Bearer $MATARA_TOKEN" \
   "$MATARA_URL/work_items/$MATARA_WORK_ITEM_ID/extensions/com.example.tickets/session"
 ```
 
-Everything after the identifier is appended to the registered address, together with the query. With the address `https://tickets.example/api/`, the call above reaches `https://tickets.example/api/session`. Paths with `.` or `..` segments are refused.
+Everything after the identifier is appended to the registered address, together with the query. With the address `https://tickets.example/api/` or `https://tickets.example/api`, the call above reaches `https://tickets.example/api/session`. Paths with `.` or `..` segments are refused. A Station that calls an Extension it does not name gets `404`, and no request is sent.
 
 A [setup script](/guides/station-setup/) is a good place for a first call, for example to fetch a session file the harness then uses.
 
@@ -78,6 +84,6 @@ Matara does not pass on the Station's token. Instead it adds three headers, repl
 
 The service should check that exactly one `X-Matara-Extension-Key` header matches its key, using a constant-time comparison, and reject the call otherwise. Use HTTPS when the call crosses a network you don't trust.
 
-Matara forwards the method, body (up to 8,000,000 bytes), status and response as they are, and returns redirects to the caller. It waits up to 20 seconds to connect, then sets no deadline and never retries, so a call that failed may still have run.
+Matara forwards the method, body (up to 8,000,000 bytes), status and response as they are, and returns redirects to the caller. It waits up to 20 seconds to connect, then sets no deadline and never retries, so a call that failed may still have run. The call is cut off if the Work Item ends.
 
 For the full details, see [Writing an Extension](https://github.com/arig-si/matara/blob/main/docs/writing-an-extension.md) in the matara repository.
