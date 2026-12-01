@@ -70,19 +70,19 @@ matara floor extension status FLOOR
 
 ## Add `gh` to the Station image
 
-The Station image needs stock GitHub CLI at `/usr/bin/gh`, plus `git` and `curl` at `/usr/bin` (the matarunner image already has `git` and `curl`), and the helper that `setup` runs. The helper is a compiled Linux binary built on Debian trixie, so use a Debian trixie based Station image. Copy the helper from the Extension image. For example, on top of such a runner image:
+The Station image needs `gh`, `git`, `curl` and `jq` on PATH, and the helper that `setup` runs, copied from the Extension image. Any Linux image with those works. The helper is a short shell script you can read. For example, on top of a Debian-based runner image:
 
 ```dockerfile
 FROM YOUR-RUNNER-IMAGE
 USER root
 RUN apt-get update \
- && apt-get install -y --no-install-recommends gh \
+ && apt-get install -y --no-install-recommends gh git curl jq ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/arig-si/matara-ext-github:latest /usr/local/bin/github-station-login /usr/local/bin/github-station-login
 USER 1000:1000
 ```
 
-Build the Station image for the same CPU platform (amd64 or arm64) as the Extension image, because the helper is a compiled program copied as is. The README has a complete worked Floor and a smoke test you can run on a disposable repository.
+The README has a complete worked Floor and a smoke test you can run on a disposable repository.
 
 When the Station starts, setup asks the Extension for a token and signs in `gh` and Git for GitHub.com over HTTPS, so use HTTPS remotes. Tokens last up to an hour, and the helper renews the login in the background while the container runs.
 
