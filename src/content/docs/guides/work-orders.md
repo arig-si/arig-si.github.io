@@ -22,13 +22,13 @@ After creating the Work Order, the CLI monitors it on stderr every two seconds u
 
 ```sh
 matara wo resume <id>
-matara wo answer <question id> --text TEXT
-matara wo answer <question id> --file PATH
+matara wo answer <ask id> --text TEXT
+matara wo answer <ask id> --file PATH
 matara wo show <id> [--watch]
 matara wo list [--floor FLOOR] [--all]
 ```
 
-`resume` shows the state, spend and open Questions, polling every two seconds. To answer a Question addressed to you, type its number, enter an answer, then enter a line containing only `.` to send it. Ctrl-C detaches.
+`resume` shows the state, spend and open Asks, polling every two seconds. An [Ask](/concepts/) can be a question or a direction and stays open until answered. To answer an Ask addressed to you, type its number, enter an answer, then enter a line containing only `.` to send it. Ctrl-C detaches.
 
 `answer` sends the text, or the contents of a UTF-8 file, without opening the interactive view.
 
