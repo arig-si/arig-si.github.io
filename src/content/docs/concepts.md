@@ -13,7 +13,7 @@ description: The terms Matara uses.
 
 **Budget.** The amount available to spend on a Work Item. A supplier can allocate some of it to child Work Items.
 
-**Ask.** Something one side puts to the other during a Work Item. It can be a question ("Which format should we use?") or a direction ("Please use CSV."). An Ask stays open until the person or Station it is addressed to answers it.
+**Ask.** Something one side puts to the other during a Work Item. It can be a question ("Which format should we use?") or a direction ("Please use CSV."). An Ask stays open until the person or Station it is addressed to answers it. If the Work Item is accepted or cancelled first, Matara sets any still-open Asks to `closed`.
 
 **Repository.** A Git repository associated with a Work Order. Stations use it to share code, and the submitter can clone it.
 
