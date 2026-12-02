@@ -21,4 +21,4 @@ description: The terms Matara uses.
 
 ## How they fit together
 
-You load a Floor, then submit a Work Order on it with a brief and a budget. The Work Order's root Work Item goes to the Floor's root Station, which can delegate parts of it to other Stations. Along the way Stations can use `ask` to open an Ask and `answer` to close an Ask addressed to them. When the work is done, the delivery comes back to you to accept or send back with your reasons.
+You load a Floor, then submit a Work Order on it with a brief and a budget. The Work Order's root Work Item goes to the Floor's root Station, which can delegate parts of it to other Stations. Along the way Stations can use `ask` to open an Ask. When a Station uses `answer` on an Ask addressed to it, Matara records the reply and sets the Ask's state to `answered`. When the work is done, the delivery comes back to you to accept or send back with your reasons.

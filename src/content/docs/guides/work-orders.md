@@ -28,9 +28,9 @@ matara wo show <id> [--watch]
 matara wo list [--floor FLOOR] [--all]
 ```
 
-`resume` shows the state, spend and open Asks, polling every two seconds. An [Ask](/concepts/) can be a question or a direction and stays open until answered. To answer an Ask addressed to you, type its number, enter an answer, then enter a line containing only `.` to send it. Ctrl-C detaches.
+`resume` shows the state, spend and open Asks, polling every two seconds. An [Ask](/concepts/) can be a question or a direction and stays open until answered. To answer interactively, choose the number shown next to an Ask addressed to you, enter an answer, then enter a line containing only `.` to send it. Ctrl-C detaches.
 
-`answer` sends the text, or the contents of a UTF-8 file, without opening the interactive view.
+To answer noninteractively, use the [REST API](/integrate/rest-api/) to list open Asks addressed to you with `GET /rest/v1/orders/{work_order_id}/asks?state=open&addressed_to=me`. Find your Ask in the response's `data` array and pass its `id` to `matara wo answer`. Use `--text` to send text directly or `--file` to read the answer from a UTF-8 file.
 
 `show` displays state, spend, the Floor's commitment, the item tree, **Needs you**, **Trouble** and **Recent**. `--watch` refreshes every two seconds until the Work Order ends or needs the customer.
 
