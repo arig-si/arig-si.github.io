@@ -13,7 +13,7 @@ Fetch the OpenAPI document from a running Matara at `/rest/v1/openapi.json`, or 
 
 Requests use an API token issued by Matara.
 
-When you start a local Matara with `matara docker up`, the CLI saves an owner API token for that address. Tokens are saved by address and used only for their own address, in the CLI config file `~/.config/matara/config.yaml` (or `$XDG_CONFIG_HOME/matara/config.yaml`; set `MATARA_CONFIG` to use a different file).
+When you start a local Matara with `matara docker up`, the CLI keeps an owner API token in `~/.matara/docker/secrets/owner-token` and saves the stack as the `docker` target in its config file, `~/.config/matara/config.yaml`. A target's token is used only for that target's address. See [Saved targets](/integrate/command-line/#saved-targets).
 
 To use the CLI with another Matara, give it the address and a token:
 

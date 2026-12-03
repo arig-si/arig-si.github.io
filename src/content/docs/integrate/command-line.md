@@ -22,7 +22,22 @@ Flags take precedence over the environment. Use HTTPS for remote targets. Plain 
 
 ## Saved targets
 
-By default the CLI reads `~/.config/matara/config.yaml` (or `$XDG_CONFIG_HOME/matara/config.yaml`). Set `MATARA_CONFIG` to use a different file. It stores a `targets` mapping of addresses to tokens, a `current` address, and the local `docker` address if configured. Keep its permissions at mode 0600. A saved token is used only for its own address. Run `matara use <url>` to select a saved target; for example `matara use http://localhost:18080` switches to the local stack.
+By default the CLI reads `~/.config/matara/config.yaml` (or `$XDG_CONFIG_HOME/matara/config.yaml`). Set `MATARA_CONFIG` to use a different file. The file holds named targets and the name of the current one:
+
+```yaml
+current: docker
+targets:
+  docker:
+    url: http://localhost:18080
+    token_file: /home/ada/.matara/docker/secrets/owner-token
+  production:
+    url: https://matara.example.com
+    token_file: production-token
+```
+
+`token_file` names a file holding only the token. A relative path starts at the config file's folder. Keep token files and the config at mode 0600. `matara docker up` manages the `docker` target; add others by hand. Run `matara use <target>` to select one; for example `matara use docker` switches to the local stack. With `--url` or `MATARA_URL` and no token given, the CLI uses the token of a target with the same address, and never sends a target's token anywhere else.
+
+A config from `matara` 0.3.0 or earlier, with tokens inside it, is converted the first time a newer version reads it: each token moves to its own file, and a target other than `docker` is named after its address.
 
 ## Local stack settings
 
