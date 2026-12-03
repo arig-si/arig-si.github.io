@@ -22,15 +22,15 @@ After creating the Work Order, the CLI monitors it on stderr every two seconds u
 
 ```sh
 matara wo resume <id>
-matara wo answer <question id> --text TEXT
-matara wo answer <question id> --file PATH
+matara wo answer <ask id> --text TEXT
+matara wo answer <ask id> --file PATH
 matara wo show <id> [--watch]
 matara wo list [--floor FLOOR] [--all]
 ```
 
-`resume` shows the state, spend and open Questions, polling every two seconds. To answer a Question addressed to you, type its number, enter an answer, then enter a line containing only `.` to send it. Ctrl-C detaches.
+`resume` shows the state, spend and open [Asks](/concepts/), polling every two seconds. To answer interactively, choose the number shown next to an Ask addressed to you, enter an answer, then enter a line containing only `.` to send it. Ctrl-C detaches.
 
-`answer` sends the text, or the contents of a UTF-8 file, without opening the interactive view.
+To answer noninteractively, use the [REST API](/integrate/rest-api/) to list open Asks addressed to you with `GET /rest/v1/orders/{work_order_id}/asks?state=open&addressed_to=me`. Look for your Ask in the response's `data` array. To check the next page, pass a non-null `next_after` value as `after`, keeping the same filters. Once you find the Ask, pass its `id` to `matara wo answer`. Use `--text` to send text directly or `--file` to read the answer from a UTF-8 file.
 
 `show` displays state, spend, the Floor's commitment, the item tree, **Needs you**, **Trouble** and **Recent**. `--watch` refreshes every two seconds until the Work Order ends or needs the customer.
 
