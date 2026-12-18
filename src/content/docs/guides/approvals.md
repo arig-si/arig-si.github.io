@@ -53,21 +53,15 @@ Every request offers `reject` and at least one allow action. Which allow actions
 
 ## Answer a request
 
-### In the browser screens
-
-Open the Work Order. Its status reads **Waiting for an approval**, with a **needs you** link to a panel headed **Needs you · Approval requests**. Each request there shows the Station and tool, a title, the harness's reason when it gave one, and the arguments as JSON under **Arguments**. Below are the buttons for the offered actions: **Allow once**, **Reject**, and **Allow for this Work Item** when it is offered. The page updates when a request arrives or is answered.
-
-On the Work Orders page, the Work Order is listed in the **Needs you** section with "1 approval waiting" under its state, and the count beside **Work Orders** in the navigation includes it.
-
 ### With the command line
 
 ```sh
 matara wo answer-approval <approval request id> <action>
 ```
 
-The action is `allow_once`, `reject` or `allow_for_work_item`. Find the ID with `matara wo show`, where **Needs you** lists each waiting request with its ID, Station, tool, full JSON arguments and offered actions. If you give an action that was not offered, the CLI prints the available ones.
+The action is `allow_once`, `reject` or `allow_for_work_item`. Find the ID with `matara wo resume`, which lists each waiting request with its ID, Station, tool, full JSON arguments and offered actions. If you give an action that was not offered, the CLI prints the available ones.
 
-`matara wo resume` also shows waiting ApprovalRequests. Type the request's choice (such as `a1`), then enter one of the offered actions exactly as shown.
+In `matara wo resume`, type the request's choice (such as `a1`), then enter one of the offered actions exactly as shown.
 
 ### Over REST
 

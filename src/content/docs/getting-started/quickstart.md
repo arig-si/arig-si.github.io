@@ -39,7 +39,7 @@ The Hello World Floor has one Station, the Greeter, that answers a short request
 
 ## 5. Create a Work Order
 
-The command shows a summary and asks you to confirm, then follows the Work Order until it ends or needs you.
+The command shows a summary and asks you to confirm, then follows the Work Order until it ends or waits for a review.
 
 ```sh
 matara wo create matara-ce/floors/hello-world/work-orders/say-hello.md

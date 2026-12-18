@@ -32,9 +32,9 @@ matara wo list [--floor FLOOR] [--all]
 
 To answer noninteractively, use the [REST API](/integrate/rest-api/) to list open Asks addressed to you with `GET /rest/v1/orders/{work_order_id}/asks?state=open&addressed_to=me`. Look for your Ask in the response's `data` array. To check the next page, pass a non-null `next_after` value as `after`, keeping the same filters. Once you find the Ask, pass its `id` to `matara wo answer`. Use `--text` to send text directly or `--file` to read the answer from a UTF-8 file.
 
-`show` displays state, spend, the Floor's commitment, the item tree, **Needs you**, **Trouble** and **Recent**. `--watch` refreshes every two seconds until the Work Order ends or needs the customer.
+`show` displays state, spend, the Floor's commitment, the item tree, **Trouble** and **Recent**. `--watch` refreshes every two seconds until the Work Order ends.
 
-When a harness asks permission to run a tool, the request shows under **Needs you** and in `resume`. Answer it with `matara wo answer-approval <approval request id> <action>`. See [Approving tool calls](/guides/approvals/).
+When a harness asks permission to run a tool, the request shows in `resume`. Answer it with `matara wo answer-approval <approval request id> <action>`. See [Approving tool calls](/guides/approvals/).
 
 `list` shows the latest 20 Work Orders, newest first. `--all` follows every page. Both default to text; use `-o json` for structured output.
 
