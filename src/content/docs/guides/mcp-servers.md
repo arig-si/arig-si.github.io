@@ -81,7 +81,7 @@ If the key doesn't match the stored secrets, Matara still starts, but it can't r
 To rotate the key on your own installation:
 
 1. Set `MATARA_SECRETS_KEY_PREVIOUS` to the old key and `MATARA_SECRETS_KEY` to a new one, then restart. Matara reads with either key and writes with the new one.
-2. Run `bin/matara eval "Matara.Release.reencrypt_secrets()"`. It re-encrypts every stored secret in one transaction. If any secret can't be read with either key, it changes nothing and reports how many.
+2. Run `bin/matara eval "MataraOps.Release.reencrypt_secrets()"`. It re-encrypts every stored secret in one transaction. If any secret can't be read with either key, it changes nothing and reports how many.
 3. Remove `MATARA_SECRETS_KEY_PREVIOUS` and restart.
 
 ## Use it in a Work Order
