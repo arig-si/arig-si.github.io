@@ -8,7 +8,7 @@ This takes you from nothing to a finished Work Order on your machine, using [mat
 - `git`, [mise](https://mise.jdx.dev), `curl`, `jq` and `openssl`.
 - Docker with Compose, with the Docker daemon running.
 - The `claude` command, to sign Claude Code in.
-- The [`matara` command](/getting-started/install/).
+- Rust, installed with [rustup](https://rustup.rs), to build the `matara` command.
 
 ## 1. Start Matara
 
@@ -27,9 +27,10 @@ task up
 
 Open Matara on the port in `.env.local`, by default <http://localhost:4100>. Sign in as `owner@example.com` by email link; the mail is at <http://localhost:4100/dev/mailbox>.
 
-## 3. Point `matara` at it
+## 3. Install `matara` and point it at your Matara
 
 ```sh
+(cd components/matara-cli && cargo install --locked --path .)
 export MATARA_URL=http://localhost:4100                               # MATARA_PORT in .env.local
 export MATARA_TOKEN=$(cat ~/.matara/matara-ce/secrets/owner-token)    # MATARA_ENV_NAME in .env.local
 ```
