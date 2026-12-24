@@ -7,14 +7,13 @@ Contributors start at [arig-si/matara-ce](https://github.com/arig-si/matara-ce),
 
 ## Components
 
-The `matara` command downloads and runs these for you, so you never install them directly. You only need them to change Matara itself.
-
 | Component | Description |
 |---|---|
-| [matara](https://github.com/arig-si/matara) | Coordinates work across agents: submit a brief and budget, then follow assignments, Asks, spending and results in the web interface; also provides the APIs. |
-| [matarunner](https://github.com/arig-si/matarunner) | Executes one Work Item on behalf of its supplying Station, driving the agent harness and reporting progress, usage and transcripts. |
-| [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: starts a local Matara with Docker or connects to an existing one to load Floors, submit and follow Work Orders, and act on deliveries. |
-| [matara-docker](https://github.com/arig-si/matara-docker) | Runs Work Items in Docker containers on one machine. |
+| [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
+| [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: connects to a running Matara to load Floors and work with Work Orders. |
+| [ducktory-workbench-docker](https://github.com/arig-si/ducktory-workbench-docker) | A Workbench Provider: runs the agents of Stations in Docker containers. |
+| [matara-ext-github](https://github.com/arig-si/matara-ext-github) | The GitHub Extension: gives Stations short-lived GitHub tokens. |
+| [ducktory-design-system](https://github.com/arig-si/ducktory-design-system) | Shared Svelte components, design tokens and styles. |
 
 ## Contributing
 

@@ -1,44 +1,36 @@
 ---
 title: Station setup scripts
-description: Prepare a Station's container before the harness starts.
+description: Prepare a Station's Workbench before its agent starts.
 ---
 
-This guide needs Matara 0.3.0 or newer.
-
-A Station can have a `setup:` script. The runner runs it in the Station's container before the harness starts, every time the container starts. Use it to install tools, fetch files, or call an [Extension](/guides/extensions/).
-
-Setup scripts work with Claude Code and Codex Stations. A Station with a `remote-acp` profile cannot have one; Floor load refuses it.
+A Station can have a `setup` script. Matara runs it with `sh -s` in each new Workbench, before the agent starts. Use it to install tools or fetch files.
 
 ```yaml
-- name: clerk
+- name: build
+  worker:
+    llm:
+      harness:
+        claude-code: { model: claude-sonnet-5-5 }
   setup: |
-    mkdir -p ~/.config/tickets
-    curl -fsS -H "Authorization: Bearer $MATARA_TOKEN" \
-      "$MATARA_URL/work_items/$MATARA_WORK_ITEM_ID/extensions/com.example.tickets/session" \
-      > ~/.config/tickets/session.json
-    echo "TICKETS_SESSION=$HOME/.config/tickets/session.json" >> "$MATARA_ENV_FILE"
+    set -e
+    git clone https://github.com/your-org/your-repo.git
 ```
 
-## What the script can pass on
+[Extensions](/guides/extensions/) that prepare the Workbench run before the script.
 
-- **Files:** files the script leaves in the container are there for the harness.
-- **Environment variables:** append one `NAME=value` per line to `$MATARA_ENV_FILE`. Each becomes an environment variable of the harness and of the shell it runs commands in. The value is taken literally: no quotes, no `export`, no comments and no blank lines. An empty value is allowed, and the last line for a name wins. Names use letters, digits and underscores, and must not start with a digit or with `MATARA_`.
+The agent does not inherit the script's shell, so whatever the script leaves for it must be on disk.
 
-## Variables in every Station container
+## Variables
 
 | Variable | Value |
 |---|---|
-| `MATARA_URL` | Matara's address, as the container reaches it. |
-| `MATARA_TOKEN` | The Work Item's token, for calls to Matara and Extensions. |
-| `MATARA_FLOOR_NAME`, `MATARA_FLOOR_ID` | The Floor. |
-| `MATARA_REVISION` | The Floor Revision number the Work Order runs on. |
-| `MATARA_REVISION_ID` | The Floor Revision the Work Order runs on. |
-| `MATARA_STATION_NAME`, `MATARA_STATION_ID` | The Station. |
-| `MATARA_WORK_ORDER_ID`, `MATARA_WORK_ITEM_ID` | The Work Order and Work Item. |
-| `MATARA_RUN` | The launch generation of this container. |
+| `MATARA_WORK_ITEM_ID` | The Work Item. |
+| `MATARA_FLOOR` | The Floor's name. |
+| `MATARA_REVISION` | The Floor Revision number. |
+| `MATARA_STATION` | The Station's name. |
 
 ## When the script fails
 
-If the script fails, the Work Item is held and the harness does not start. The end of the script's output, up to 2,000 characters, is shown on the Work Order page and in `matara wo show`. It is not added to the transcript.
+A script that exits with a non-zero code, or runs for more than an hour, holds the Work Item, and the agent does not start. `matara wo show` gives the reason, including the last lines the script wrote to standard error. Fix the script, or what it depends on, then retry with `matara wo retry <item id>`.
 
-If the script writes a line to `$MATARA_ENV_FILE` that breaks the rules above, the Work Item is also held, with the message "Station setup wrote an invalid environment export file." No script output is shown in that case.
+A Setup that is cut off starts over in a new Workbench, so the script can run more than once.
