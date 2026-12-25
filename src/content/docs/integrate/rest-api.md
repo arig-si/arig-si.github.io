@@ -7,22 +7,13 @@ Matara has a REST API under the base path `/rest/v1`.
 
 ## OpenAPI document
 
-Fetch the OpenAPI document from a running Matara at `/rest/v1/openapi.json`, or read the file on GitHub: [openapi.json](https://github.com/arig-si/matara/blob/main/docs/openapi.json).
+Fetch the OpenAPI document from a running Matara at `/rest/v1/openapi.json`, or read the file on GitHub: [openapi.yaml](https://github.com/arig-si/matara/blob/main/docs/openapi.yaml).
 
 ## Tokens
 
-Requests use an API token issued by Matara.
+Requests use an API token issued by Matara. A [matara-ce](/getting-started/quickstart/) environment keeps its owner token in `~/.matara/<name>/secrets/owner-token`, where `<name>` is `MATARA_ENV_NAME` in `.env.local`.
 
-When you start a local Matara with `matara docker up`, the CLI saves an owner API token for that address. Tokens are saved by address and used only for their own address, in the CLI config file `~/.config/matara/config.yaml` (or `$XDG_CONFIG_HOME/matara/config.yaml`; set `MATARA_CONFIG` to use a different file).
-
-To use the CLI with another Matara, give it the address and a token:
-
-| Setting | Flag | Environment |
-|---|---|---|
-| Matara address (`/rest/v1` is added when missing) | `--url` | `MATARA_URL` |
-| API token | `--token` or `--token-file` | `MATARA_TOKEN` |
-
-See [Command line](/integrate/command-line/). Use HTTPS for remote targets.
+To give the `matara` command an address and a token, see [Command line](/integrate/command-line/). Use HTTPS for remote targets.
 
 ## Other APIs
 

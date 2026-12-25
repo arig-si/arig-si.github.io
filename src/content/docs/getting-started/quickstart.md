@@ -3,46 +3,53 @@ title: Quickstart
 description: From nothing to a finished Work Order.
 ---
 
-This takes you from nothing to a finished Work Order. You need the [`matara` command installed](/getting-started/install/), Docker with Compose 2.24 or newer, and a running Docker daemon.
+This takes you from nothing to a finished Work Order on your machine, using [matara-ce](https://github.com/arig-si/matara-ce). You need:
 
-## 1. Start a local Matara in Docker
+- `git`, [mise](https://mise.jdx.dev), `curl`, `jq` and `openssl`.
+- Docker with Compose, with the Docker daemon running.
+- The `claude` command, to sign Claude Code in.
+- Rust, installed with [rustup](https://rustup.rs), to build the `matara` command.
 
-```sh
-matara docker up
-matara docker status
-```
-
-The CLI saves the address and an owner API token for the commands below.
-
-## 2. Give the runners access to a model
-
-Point the runners at a model proxy you run. The URL must be reachable from the runner containers.
-
-```sh
-matara docker up --model-proxy http://proxy.example.com:8317 /path/to/proxy-key
-```
-
-Pass `--model-proxy` each time you start the stack. Without it, `matara docker up` uses the built-in proxy, and `matara docker login claude` signs that proxy in. See [Model access](/guides/model-access/).
-
-## 3. Open the screens
-
-Open <http://localhost:18080> for Floors and Work Orders. On the first start, Matara creates the owner `owner@example.com` and prints the path to the sign-in password, by default `~/.matara/docker/secrets/owner-password`.
-
-## 4. Get the example Floor and load it
+## 1. Start Matara
 
 ```sh
 git clone https://github.com/arig-si/matara-ce
-matara floor load matara-ce/floors/hello-world
+cd matara-ce
+mise install
+task setup             # once per checkout
+task login -- claude   # once per environment
+task up
 ```
 
-The Hello World Floor has one Station, the Greeter, that answers a short request.
+`task setup` creates `.env.local`, which holds this checkout's environment name and Matara's port.
+
+## 2. Open the screens
+
+Open Matara on the port in `.env.local`, by default <http://localhost:4100>. Sign in as `owner@example.com` by email link; the mail is at <http://localhost:4100/dev/mailbox>.
+
+## 3. Install `matara` and point it at your Matara
+
+```sh
+(cd components/matara-cli && cargo install --locked --path .)
+export MATARA_URL=http://localhost:4100                               # MATARA_PORT in .env.local
+export MATARA_TOKEN=$(cat ~/.matara/matara-ce/secrets/owner-token)    # MATARA_ENV_NAME in .env.local
+```
+
+## 4. Load the example Floor
+
+```sh
+matara floor load floors/hello-world
+task floors:grant
+```
+
+The Hello World Floor has one Station, the Greeter, that answers a short request. Run `task floors:grant` again after loading a new Floor.
 
 ## 5. Create a Work Order
 
 The command shows a summary and asks you to confirm, then follows the Work Order until it ends or waits for a review.
 
 ```sh
-matara wo create matara-ce/floors/hello-world/work-orders/say-hello.md
+matara wo create floors/hello-world/work-orders/say-hello.md
 ```
 
 ## 6. Check on it and download the result
@@ -54,5 +61,15 @@ matara wo download <id>
 ```
 
 The Work Order's id is in the output of `wo create` and in `wo list`.
+
+## Stop and update
+
+```sh
+task down     # stop, keeping the data
+task fetch    # get the latest components
+task update   # rebuild and start
+```
+
+`task down -- --remove-data` deletes the data too. The [matara-ce README](https://github.com/arig-si/matara-ce#development-stack) has the rest.
 
 Next: [Concepts](/concepts/) and [Work Orders from the command line](/guides/work-orders/).

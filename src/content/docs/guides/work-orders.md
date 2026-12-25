@@ -10,9 +10,9 @@ matara wo create work-orders/example/ --floor product-development --budget 12.50
 matara wo create brief.md -f product-development -b 5 -i spec.pdf -i data/ --yes --detach -o text
 ```
 
-Give a Markdown file, or a folder with `work-order.md` and optional `inputs/`. YAML front matter accepts `floor`, `title`, `budget`, `customer`, `acceptance`, `due` and `profile`. Flags override front matter. The Floor accepts a name or id and falls back to `MATARA_FLOOR`. The first Markdown heading is the default title, and the Markdown body is the request.
+Give a Markdown file, or a folder with `work-order.md` and optional `inputs/`. YAML front matter accepts `floor`, `title`, `budget`, `customer`, `acceptance` and `due`. Flags override front matter. The Floor accepts a name or id and falls back to `MATARA_FLOOR`. The first Markdown heading is the default title, and the Markdown body is the request.
 
-Give the budget in dollars and cents, up to two decimal places. `--due` takes a date as `YYYY-MM-DD`, and `--profile` selects the root Station's run profile. Each `--input` adds a file or folder.
+Give the budget in dollars and cents, up to two decimal places. `--due` takes a date as `YYYY-MM-DD`. Each `--input` adds a file or folder.
 
 `--dry-run` prints the proposed uploads and submit body without writing. Otherwise the CLI prints a summary and asks for confirmation; pass `--yes` to skip it, including in scripts. The result goes to stdout as JSON, or as the Work Order id with `-o text`.
 
